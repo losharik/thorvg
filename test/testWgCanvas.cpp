@@ -54,6 +54,25 @@ TEST_CASE("WG Basic Creation", "[tvgWgCanvas]")
     REQUIRE(Initializer::term() == Result::Success);
 }
 
+TEST_CASE("WG Prepare Before Target", "[tvgWgCanvas]")
+{
+    TestWgEngine engine;
+
+    REQUIRE(Initializer::init() == Result::Success);
+    {
+        auto canvas = unique_ptr<WgCanvas>(WgCanvas::gen());
+        REQUIRE(canvas);
+
+        WgCanvas::Context context{engine.instance, engine.adapter, engine.device};
+        REQUIRE(canvas->prepare({nullptr, engine.adapter, engine.device}) == Result::InvalidArguments);
+        REQUIRE(canvas->prepare(context) == Result::Success);
+        REQUIRE(canvas->prepare(context) == Result::Success);
+        REQUIRE(engine.target(canvas.get()) == Result::Success);
+        REQUIRE(canvas->sync() == Result::Success);
+    }
+    REQUIRE(Initializer::term() == Result::Success);
+}
+
 TEST_CASE("WG Pushing Paints", "[tvgWgCanvas]")
 {
     TestWgEngine engine;

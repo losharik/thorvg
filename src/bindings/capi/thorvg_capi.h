@@ -675,6 +675,16 @@ typedef struct {
 TVG_API Tvg_Canvas tvg_wgcanvas_create(Tvg_Engine_Option op);
 
 /**
+ * @brief Prepares a WebGPU canvas before binding a target.
+ *
+ * @param[in] canvas WebGPU canvas to prepare.
+ * @param[in] context WebGPU context used for rendering.
+ * @return Result of the preparation.
+ * @note Experimental API
+ */
+TVG_API Tvg_Result tvg_wgcanvas_prepare(Tvg_Canvas canvas, const Tvg_WgContext* context);
+
+/**
  * @brief Sets the drawing target for the rasterization.
  *
  * @param[in] device WGPUDevice, a desired handle for the wgpu device.
