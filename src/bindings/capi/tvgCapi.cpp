@@ -83,6 +83,16 @@ TVG_API Tvg_Canvas tvg_wgcanvas_create(Tvg_Engine_Option op)
 }
 
 
+TVG_API Tvg_Result tvg_wgcanvas_prepare(Tvg_Canvas canvas, const Tvg_WgContext* context)
+{
+    if (canvas && context) {
+        WgCanvas::Context ctx{context->instance, context->adapter, context->device};
+        return (Tvg_Result) reinterpret_cast<WgCanvas*>(canvas)->prepare(ctx);
+    }
+    return TVG_RESULT_INVALID_ARGUMENT;
+}
+
+
 TVG_API Tvg_Result tvg_canvas_destroy(Tvg_Canvas canvas)
 {
     if (canvas) {

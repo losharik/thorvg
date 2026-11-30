@@ -2608,6 +2608,19 @@ struct TVG_API WgCanvas final : Canvas
     };
 
     /**
+     * @brief Prepares the WebGPU context and pipelines before setting a target.
+     *
+     * This allows pipeline creation to run before a surface is available. Call
+     * target() later on the same canvas to bind the rendering target.
+     *
+     * @param[in] context WebGPU context used for rendering.
+     * @retval Result::InvalidArguments if the instance or device is missing.
+     * @retval Result::InsufficientCondition if the canvas has a target and the context changes.
+     * @note Experimental API
+     */
+    Result prepare(const Context& context) noexcept;
+
+    /**
      * @brief Sets the drawing target for the rasterization.
      *
      * @param[in] device WGPUDevice, a desired handle for the wgpu device.
